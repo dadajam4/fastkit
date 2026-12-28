@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { defineComponent, h, nextTick } from 'vue';
 import { mount, flushPromises } from '@vue/test-utils';
 import {
@@ -146,5 +146,88 @@ describe('useActionable when disabled', () => {
     const { wrapper } = await mountAction({ href: 'https://example.com/a' });
 
     expect(wrapper.get('a').attributes('role')).toBeUndefined();
+  });
+});
+
+describe('onClick on links whose navigation is left to the browser', () => {
+  const clickLink = (element: Element, init: MouseEventInit = {}) => {
+    const ev = new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      ...init,
+    });
+    element.dispatchEvent(ev);
+    return ev;
+  };
+
+  describe.each([
+    ['href', { href: 'https://example.com/' }],
+    ['to', { to: '/a' }],
+  ])('with `%s`', (_name, link) => {
+    it.each([
+      ['target', { target: '_blank' }, {}],
+      ['ctrlKey', {}, { ctrlKey: true }],
+      ['metaKey', {}, { metaKey: true }],
+      ['shiftKey', {}, { shiftKey: true }],
+      ['altKey', {}, { altKey: true }],
+    ])(
+      'calls onClick once and keeps the browser navigation (%s)',
+      async (_case, props, init) => {
+        const onClick = vi.fn();
+        const { router, wrapper } = await mountAction({
+          ...link,
+          ...props,
+          onClick,
+        });
+        const ev = clickLink(wrapper.get('a').element, init);
+        await flushPromises();
+
+        expect(onClick).toHaveBeenCalledTimes(1);
+        expect(onClick).toHaveBeenCalledWith(ev);
+        expect(ev.defaultPrevented).toBe(false);
+        expect(router.currentRoute.value.path).toBe('/');
+      },
+    );
+
+    it('lets onClick cancel the browser navigation', async () => {
+      const { wrapper } = await mountAction({
+        ...link,
+        target: '_blank',
+        onClick: (ev: Event) => ev.preventDefault(),
+      });
+      const ev = clickLink(wrapper.get('a').element);
+
+      expect(ev.defaultPrevented).toBe(true);
+    });
+
+    it('does not call onClick when disabled', async () => {
+      const onClick = vi.fn();
+      const { wrapper } = await mountAction({
+        ...link,
+        target: '_blank',
+        disabled: true,
+        onClick,
+      });
+      clickLink(wrapper.get('a').element);
+      await flushPromises();
+
+      expect(onClick).not.toHaveBeenCalled();
+    });
+
+    it('does not call guard', async () => {
+      const guard = vi.fn(() => false);
+      const onClick = vi.fn();
+      const { wrapper } = await mountAction({
+        ...link,
+        target: '_blank',
+        guard,
+        onClick,
+      });
+      clickLink(wrapper.get('a').element);
+      await flushPromises();
+
+      expect(guard).not.toHaveBeenCalled();
+      expect(onClick).toHaveBeenCalledTimes(1);
+    });
   });
 });
