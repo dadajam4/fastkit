@@ -1,6 +1,6 @@
 {
   "name": "@fastkit/vue-app-layout",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Component implementation to control the overall layout of the Vue application.",
   "keywords": [
     "fastkit",

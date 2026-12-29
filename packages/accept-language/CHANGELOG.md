@@ -1,5 +1,18 @@
 # @fastkit/accept-language
 
+## 1.0.1
+
+### Patch Changes
+
+- [#332](https://github.com/dadajam4/fastkit/pull/332) [`3763a46`](https://github.com/dadajam4/fastkit/commit/3763a468353c943f2ae2360b3b8baf9cd6ca6b15) Thanks [@dadajam4](https://github.com/dadajam4)! - Publish from GitHub Actions through npm trusted publishing
+
+  **No functional change.** Releases are now authenticated by the GitHub Actions
+  workflow that builds them instead of a long-lived npm token. Every package is
+  released once so that npm can validate its new configuration.
+
+- Updated dependencies [[`3763a46`](https://github.com/dadajam4/fastkit/commit/3763a468353c943f2ae2360b3b8baf9cd6ca6b15)]:
+  - @fastkit/helpers@1.1.1
+
 ## 1.0.0
 
 ### Major Changes
