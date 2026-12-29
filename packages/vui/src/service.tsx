@@ -102,7 +102,7 @@ export function mergeVuiServiceUISettings(
     ...base,
   };
   Object.entries(overrides).forEach(([key, value]) => {
-    if (value) {
+    if (value != null) {
       (merged as any)[key] = value;
     }
   });

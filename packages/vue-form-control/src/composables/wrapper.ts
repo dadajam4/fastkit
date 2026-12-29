@@ -410,10 +410,7 @@ export class FormNodeWrapper {
       return children;
     });
 
-    this._hinttipDelay = computed(() => {
-      const { hinttipDelay } = props;
-      return hinttipDelay == null ? 500 : hinttipDelay;
-    });
+    this._hinttipDelay = computed(() => props.hinttipDelay);
 
     this._infoAppendsSlot = computed(() =>
       resolveVNodeChildOrSlots(props.infoAppends, slots.infoAppends),
