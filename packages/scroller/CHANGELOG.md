@@ -1,5 +1,17 @@
 # @fastkit/scroller
 
+## 1.0.4
+
+### Patch Changes
+
+- [#336](https://github.com/dadajam4/fastkit/pull/336) [`733d6f3`](https://github.com/dadajam4/fastkit/commit/733d6f3b9a97486666d61e74a5ead87566ab0c94) Thanks [@dadajam4](https://github.com/dadajam4)! - A smooth scroll started with the keyboard no longer stops partway
+
+  Releasing any key aborted the scroll, so one started by pressing Enter on a link
+  or button stopped as soon as Enter was released. Now only the keys that scroll
+  the page (Space, Page Up / Down, Home / End and the arrow keys) abort it, and they
+  do so when pressed rather than when released. Keys pressed in an `<input>`,
+  `<textarea>`, `<select>` or editable content are ignored.
+
 ## 1.0.3
 
 ### Patch Changes
