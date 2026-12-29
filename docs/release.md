@@ -29,6 +29,31 @@ dependent (usually a patch). Its `workspace:^` range is published as
 `^<new version>`, which raises the floor and makes the fix part of the
 dependent's release.
 
+## npm authentication (trusted publishing)
+
+Github Actions publishes through npm
+[trusted publishing](https://docs.npmjs.com/trusted-publishers), not with a token.
+Each package on npm is configured to accept a publish from `release.yml` in
+`dadajam4/fastkit`. Renaming that workflow file breaks publishing for every
+package.
+
+**This is an explanation for the maintainer**
+
+The configuration is per package, so a **new package** needs it once:
+
+1. Publish a placeholder version (e.g. `0.0.0`) by hand. npm can only configure a
+   package that already exists.
+
+1. Run `npm login`, then `pnpm setup:trusted-publishing @fastkit/<name>`.
+
+1. Release the real version through Github Actions **within 2 days**. A configuration
+   that has not published successfully by then expires. If it did, delete it in the
+   package's settings on npmjs.com and run the command again.
+
+If a publish fails with `404 Not Found - PUT https://registry.npmjs.org/...`, npm
+rejected the authentication: check that package's trusted publisher. After fixing
+it, re-run the failed workflow. Only the versions missing from npm are published.
+
 ## Manual Release
 
 **This is an explanation for the maintainer**
