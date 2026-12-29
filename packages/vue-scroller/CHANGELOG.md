@@ -1,5 +1,15 @@
 # @fastkit/vue-scroller
 
+## 1.0.4
+
+### Patch Changes
+
+- [#336](https://github.com/dadajam4/fastkit/pull/336) [`733d6f3`](https://github.com/dadajam4/fastkit/commit/733d6f3b9a97486666d61e74a5ead87566ab0c94) Thanks [@dadajam4](https://github.com/dadajam4)! - Require the `@fastkit/scroller` release that fixes a smooth scroll started with
+  the keyboard stopping partway. Without this release, an existing lockfile keeps
+  the unfixed version.
+- Updated dependencies [[`733d6f3`](https://github.com/dadajam4/fastkit/commit/733d6f3b9a97486666d61e74a5ead87566ab0c94)]:
+  - @fastkit/scroller@1.0.4
+
 ## 1.0.3
 
 ### Patch Changes
