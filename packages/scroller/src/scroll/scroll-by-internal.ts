@@ -15,7 +15,7 @@ import {
   HTMLElementEventMapKey,
   error,
 } from './util';
-import { PreventScrollElement } from '../prevent-scroll';
+import { PreventScrollElement, SCROLLABLE_KEY_CODES } from '../prevent-scroll';
 
 interface ComputedValues {
   $container: HTMLElement;
@@ -30,9 +30,25 @@ const abortEvents: HTMLElementEventMapKey[] = [
   'wheel',
   'DOMMouseScroll',
   'mousewheel',
-  'keyup',
+  'keydown',
   'touchmove',
 ];
+
+/**
+ * Whether the key press is meant to scroll the page. Browsers interrupt their
+ * native smooth scroll only for these keys, not for keys such as Enter or Shift.
+ */
+function isScrollKeydown(e: KeyboardEvent): boolean {
+  const target = e.target as HTMLElement | null;
+  if (
+    target &&
+    (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) ||
+      target.isContentEditable)
+  ) {
+    return false;
+  }
+  return SCROLLABLE_KEY_CODES.includes(e.which);
+}
 
 export function scroll(
   diffX: number,
@@ -159,6 +175,7 @@ export function scroll(
   }
 
   function abortFn(e: Event) {
+    if (e.type === 'keydown' && !isScrollKeydown(e as KeyboardEvent)) return;
     canceller(e, true);
   }
 
