@@ -1,6 +1,6 @@
 {
   "name": "@fastkit/async-control",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A helper implementation that efficiently controls asynchronous processing.",
   "keywords": [
     "fastkit",

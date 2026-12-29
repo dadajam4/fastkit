@@ -1,6 +1,6 @@
 {
   "name": "@fastkit/cache-control",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Helper implementation for plugging cache controls into a JavaScript implementation.",
   "keywords": [
     "fastkit",

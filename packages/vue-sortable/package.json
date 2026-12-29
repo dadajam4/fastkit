@@ -1,6 +1,6 @@
 {
   "name": "@fastkit/vue-sortable",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Integration implementation of SortableJS for Vue applications.",
   "keywords": [
     "fastkit",
