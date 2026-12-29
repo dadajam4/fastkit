@@ -166,6 +166,9 @@ export interface ActionableAttrs extends ActionableRouterLinkProps {
   /**
    * Guard function for actionable components
    *
+   * Not called when the browser handles the navigation: a link (`href` or `to`) with
+   * `target`, or a link clicked with a modifier key (Ctrl, Meta, Shift or Alt).
+   *
    * @see {@link ActionableGuard}
    */
   guard?: ActionableGuard;

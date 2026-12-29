@@ -198,6 +198,10 @@ export function useActionable(
         if (ev.defaultPrevented || isRightClick(ev)) return;
         if (href || to) {
           if (isWithControlKey(ev) || props.target) {
+            // The browser handles the navigation. Pass the original event, not a
+            // copy, so that `preventDefault()` in `onClick` can cancel it.
+            // `guard` is async and cannot hold the navigation back, so it is not called.
+            if (!isDisabled && onClick) onClick(ev);
             return;
           }
           ev?.preventDefault();

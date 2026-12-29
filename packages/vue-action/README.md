@@ -881,6 +881,13 @@ const asyncGuard: ActionableGuard = async (ev) => {
 </VAction>
 ```
 
+`guard` is not called when the browser handles the navigation of a link (`href` or `to`):
+
+- the link has `target`
+- the link is clicked with a modifier key (Ctrl, Meta, Shift or Alt)
+
+`guard` can be async, so it cannot hold back a navigation done by the browser. `onClick` is still called with the original event, and calling `preventDefault()` in it synchronously cancels the navigation. A middle click calls neither, as with a plain `<a>`. Do not rely on `guard` alone to restrict access to a page.
+
 #### State Management
 
 The VAction component automatically manages the following states:
