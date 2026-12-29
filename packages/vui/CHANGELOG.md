@@ -1,5 +1,25 @@
 # @fastkit/vui
 
+## 1.10.0
+
+### Minor Changes
+
+- [#330](https://github.com/dadajam4/fastkit/pull/330) [`111251d`](https://github.com/dadajam4/fastkit/commit/111251dd884ce7b54e327b8d08f3e22a14d937cb) Thanks [@dadajam4](https://github.com/dadajam4)! - Call `onClick` on link components that have `target` or are clicked with a modifier key
+
+  `VButton`, `VCard`, `VListTile`, `VChip`, `VAvatar` and `VLink` silently skipped
+  `onClick` when they had `href` or `to` and the link had `target`, or was clicked
+  with Ctrl, Meta, Shift or Alt. It is now called. The browser still handles the
+  navigation, and `guard` is still not called in these cases.
+
+  **Check your code.** If one of these has both `target` and `onClick`, `onClick`
+  now runs on a normal click too. To keep the new tab from opening, call
+  `event.preventDefault()` in `onClick`.
+
+### Patch Changes
+
+- Updated dependencies [[`111251d`](https://github.com/dadajam4/fastkit/commit/111251dd884ce7b54e327b8d08f3e22a14d937cb)]:
+  - @fastkit/vue-action@1.2.0
+
 ## 1.9.0
 
 ### Minor Changes
